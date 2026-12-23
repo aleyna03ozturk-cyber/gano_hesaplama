@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>GANO &amp; Çan Asistanı</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-elevated: #e2e8f0;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-soft: #e0e7ff;
+      --accent: #0f172a;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #1e293b;
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --border: #334155;
+      --border-soft: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --primary: #818cf8;
+      --primary-hover: #a5b4fc;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --accent: #4f46e5;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --violet: #c084fc;
+      --violet-soft: rgba(192, 132, 252, 0.15);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    /* Icons */
+    .ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #312e81 100%);
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(241, 245, 249, 0.78);
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 11px;
+      padding: 4px 6px;
+    }
+    .profile-select {
+      background: transparent;
+      color: #fff;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      min-height: 36px;
+      max-width: 170px;
+      cursor: pointer;
+    }
+    .profile-select option {
+      background: #0f172a;
+      color: #fff;
+    }
+    .top-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .top-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .top-icon-btn.plain { border: none; background: transparent; min-width: 34px; min-height: 34px; padding: 0 6px; }
+    .top-icon-btn.plain:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    .privacy-note {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0 2px 12px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 10px 8px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: panelIn 0.18s ease; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.15px;
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* Form elements */
+    label.fl {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    /* Segmented toggle */
+    .seg {
+      display: inline-flex;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button {
+      flex: 1;
+      min-height: 38px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-indigo { background: var(--primary); color: #fff; border-color: transparent; }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: transparent; }
+    .btn-amber { background: var(--amber); color: #fff; border-color: transparent; }
+    .btn-rose-soft { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.78rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { color: var(--text); border-color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-primary { background: var(--primary-soft); color: var(--primary); }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+    .b-sky { background: var(--sky-soft); color: var(--sky); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+    .b-gray { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border-soft); }
+
+    /* KPI cards */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--primary);
+    }
+    .kpi.ok::before { background: var(--emerald); }
+    .kpi.warn::before { background: var(--amber); }
+    .kpi.bad::before { background: var(--rose); }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.78rem;
+      font-weight: 900;
+      margin: 4px 0 2px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .bar-track {
+      position: relative;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin: 8px 0 5px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Info banners */
+    .banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-top: 12px;
+      border: 1px solid transparent;
+    }
+    .bn-info { background: var(--primary-soft); color: var(--primary); border-color: rgba(55,48,163,0.18); }
+    .bn-ok { background: var(--emerald-soft); color: #065f46; border-color: rgba(5,150,105,0.22); }
+    .bn-warn { background: var(--amber-soft); color: #92400e; border-color: rgba(217,119,6,0.24); }
+    .bn-bad { background: var(--rose-soft); color: #9f1239; border-color: rgba(225,29,72,0.24); }
+    [data-theme="dark"] .bn-ok { color: #6ee7b7; }
+    [data-theme="dark"] .bn-warn { color: #fde68a; }
+    [data-theme="dark"] .bn-bad { color: #fda4af; }
+
+    /* Quick Start Empty State */
+    .quickstart {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 60%);
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .quickstart h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 800; }
+    .quickstart p { margin: 0 auto 16px; max-width: 560px; font-size: 0.88rem; color: var(--text-muted); }
+    .qs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+    .qs-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      min-height: 92px;
+      transition: all 0.15s ease;
+    }
+    .qs-btn:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .qs-btn strong { font-size: 0.88rem; }
+    .qs-btn span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Compare strip */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px;
+    }
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .compare-box.hl { border-color: var(--emerald); background: var(--emerald-soft); }
+    .compare-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .compare-val { font-size: 1.25rem; font-weight: 900; margin: 2px 0; }
+    .compare-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Course List */
+    .course-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      margin-bottom: 10px;
+      transition: opacity 0.16s ease, border-color 0.16s ease;
+    }
+    .course-card:hover { border-color: var(--border); }
+    .course-card.excluded { opacity: 0.56; }
+    .course-card.excluded .c-name { text-decoration: line-through; }
+    .c-code { font-size: 0.78rem; font-weight: 800; color: var(--primary); }
+    .c-name { font-size: 0.96rem; font-weight: 800; margin: 1px 0 6px; word-break: break-word; }
+    .c-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .grade-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .grade-sel {
+      width: 82px !important;
+      min-height: 36px !important;
+      padding: 4px 6px !important;
+      border: none !important;
+      font-weight: 800 !important;
+      text-align: center;
+    }
+
+    /* Switch */
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toggle-pill.on { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(5,150,105,0.25); }
+    .toggle-pill.off { background: var(--rose-soft); color: var(--rose); border-color: rgba(225,29,72,0.25); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 480px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    /* Topics */
+    .topic-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+    }
+    .topic-row.done { opacity: 0.62; background: var(--surface); }
+    .topic-row.done .t-title { text-decoration: line-through; color: var(--text-muted); }
+    .topic-cb {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .t-title { font-weight: 700; font-size: 0.92rem; word-break: break-word; }
+
+    /* Bell SVG box */
+    .svg-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-muted { color: var(--text-muted); }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 0;
+      color: var(--primary);
+    }
+
+    @media (max-width: 980px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .course-card { grid-template-columns: 1fr; align-items: stretch; }
+      .course-card .cc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+    }
+
+    @media (max-width: 760px) {
+      body { padding-bottom: calc(82px + var(--safe-bottom)); }
+      .grid-2, .grid-3, .compare-grid { grid-template-columns: 1fr; }
+      .qs-grid { grid-template-columns: 1fr; }
+      .nav-tabs {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 80;
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+        border-bottom: none;
+        padding: 6px 6px calc(6px + var(--safe-bottom));
+        box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.14);
+      }
+      .nav-btn {
+        flex-direction: column;
+        gap: 3px;
+        min-height: 54px;
+        padding: 6px 4px;
+        font-size: 0.7rem;
+      }
+      .toast { bottom: calc(84px + var(--safe-bottom)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST ÇUBUK -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">G&amp;Ç</div>
+        <div>
+          <h1>GANO &amp; Çan Asistanı</h1>
+          <div class="brand-sub">Herkes için GANO, Çan Eğrisi ve Konu Takibi</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="profile-bar" aria-label="Profil yönetimi">
+          <select id="profileSelect" class="profile-select" aria-label="Aktif profil seç"></select>
+          <button class="top-icon-btn plain" id="btnNewProfile" title="Yeni Profil" aria-label="Yeni profil oluştur">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="top-icon-btn plain" id="btnRenameProfile" title="Profili Yeniden Adlandır" aria-label="Profili yeniden adlandır">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+          <button class="top-icon-btn plain" id="btnDeleteProfile" title="Profili Sil" aria-label="Profili sil">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          </button>
+        </div>
+
+        <button class="top-icon-btn" id="btnTheme" aria-label="Tema değiştir">
+          <svg class="ico ico-sm" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Koyu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="privacy-note">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Veriler sadece bu cihazdaki tarayıcıda saklanır. Linki paylaşsan da herkes kendi GANO'sunu ve derslerini bağımsız girer.</span>
+    </p>
+
+    <!-- SEKMELER -->
+    <nav class="nav-tabs" role="tablist" aria-label="Ana menü">
+      <button class="nav-btn active" data-tab="overview" role="tab" aria-selected="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+        <span>GANO &amp; Özet</span>
+      </button>
+      <button class="nav-btn" data-tab="bell" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 20c4 0 5-14 9-14s5 14 9 14"/><path d="M12 6v14"/></svg>
+        <span>Çan &amp; Final</span>
+      </button>
+      <button class="nav-btn" data-tab="topics" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Konu Takibi</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" role="tab" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Ayarlar &amp; Paylaş</span>
+      </button>
+    </nav>
+
+    <!-- ========== SEKME 1: GANO & ÖZET ========== -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- Üstte Her Zaman Görünür Güncel GANO & Kredi Girişi -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Güncel GANO &amp; Hedef Girişi
+          </h2>
+          <div class="btn-group">
+            <button class="chip" data-target="1.80">1.80 Baraj</button>
+            <button class="chip" data-target="2.00">2.00 Mezuniyet</button>
+            <button class="chip" data-target="3.00">3.00 Onur</button>
+            <button class="chip" data-target="3.50">3.50 Y. Onur</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="align-items:end;">
+          <div>
+            <label class="fl" for="inpPrevGano">Güncel GANO (0.00–4.00)</label>
+            <input type="text" id="inpPrevGano" inputmode="decimal" placeholder="Örn: 1.73" />
+          </div>
+          <div>
+            <label class="fl" for="inpPrevCredits" id="lblPrevCredits">Tamamlanan Kredi (TK)</label>
+            <input type="text" id="inpPrevCredits" inputmode="numeric" placeholder="Örn: 54" />
+          </div>
+          <div>
+            <label class="fl" for="inpTargetGano">Hedef GANO (0.00–4.00)</label>
+            <input type="text" id="inpTargetGano" inputmode="decimal" placeholder="Örn: 1.80" />
+          </div>
+          <div>
+            <label class="fl">Hesap Birimi</label>
+            <div class="seg" role="group" aria-label="Kredi birimi">
+              <button type="button" id="btnUnitTK" class="active">Yerel Kredi (TK)</button>
+              <button type="button" id="btnUnitAKTS">AKTS</button>
+            </div>
+          </div>
+        </div>
+        <div id="emptyGanoNote"></div>
+      </div>
+
+      <!-- Hızlı Başlangıç (Sadece ders listesi boşken görünür) -->
+      <div id="quickStartBox" class="quickstart" style="display:none;">
+        <h3>Hoş geldin! Hemen kendi dönemini oluştur</h3>
+        <p>Kendi güncel GANO ve kredini yukarıya girebilir, aşağıdan ilk dersini ekleyebilir veya hazır şablonlardan birini mevcut GANO bilgini ezmeden yükleyebilirsin.</p>
+        <div class="qs-grid">
+          <button type="button" class="qs-btn" id="qsAddFirst">
+            <strong>+ İlk Dersini Ekle</strong>
+            <span>Ders kodu, kredi ve beklenen harf notuyla sıfırdan başla.</span>
+          </button>
+          <button type="button" class="qs-btn" id="qsLoadSample4">
+            <strong>Örnek Dönem Yükle (4 Ders)</strong>
+            <span>MAT101, FIZ101, PRG101, ING101 ve temel örnek konular.</span>
+          </button>
+          <button type="button" class="qs-btn" id="qsLoadDeu8">
+            <strong>DEÜ Mat Şablonu (8 Ders)</strong>
+            <span>Analiz I, Dif. Denk., Lineer, CSC ve 4 FRM dersi + konular.</span>
+          </button>
+          <button type="button" class="qs-btn" id="qsPasteTemplate">
+            <strong>Şablon / Yedek Yapıştır</strong>
+            <span>JSON dosyasından veya paylaşılan metinden içe aktar.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canlı KPI Kartları -->
+      <div class="grid-4" id="kpiGrid" style="margin-bottom:16px;"></div>
+
+      <!-- Senaryo Karşılaştırma & Tek Tıkla Araçlar -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16h14"/></svg>
+            Senaryo Karşılaştırma &amp; Hızlı Araçlar
+          </h2>
+          <div class="btn-group">
+            <button class="btn btn-emerald btn-sm" id="btnSmartTarget">Hedefi Geçiren En Kolay Senaryo</button>
+            <button class="btn btn-sm" id="btnUndoSmart" style="display:none;">Geri Al</button>
+            <button class="btn btn-primary btn-sm" id="btnOpenAddCourse">+ Yeni Ders Ekle</button>
+          </div>
+        </div>
+        <div id="compareStrip"></div>
+        <div id="smartSummary"></div>
+      </div>
+
+      <!-- Ders Listesi & Arama/Filtre -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Derslerim</h2>
+          <span class="badge b-primary" id="courseCountBadge">0 Ders</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px; align-items:center;">
+          <input type="text" id="courseSearch" placeholder="Ders kodu veya adı ara..." aria-label="Ders ara" />
+          <div class="btn-group" id="catFilters">
+            <button class="chip active" data-cat="Tümü">Tümü</button>
+            <button class="chip" data-cat="Bölüm">Bölüm</button>
+            <button class="chip" data-cat="Formasyon">Formasyon</button>
+            <button class="chip" data-cat="Seçmeli">Seçmeli</button>
+            <button class="chip" data-cat="Tekrar">Tekrar</button>
+          </div>
+        </div>
+
+        <div id="courseList"></div>
+      </div>
+    </section>
+
+    <!-- ========== SEKME 2: ÇAN & FİNAL ========== -->
+    <section id="tab-bell" class="tab-panel">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 class="card-title">Ders Seçimi &amp; Değerlendirme Modu</h2>
+          <select id="bellCourseSel" style="max-width:340px; font-weight:700;" aria-label="Hesaplanacak ders"></select>
+        </div>
+        <div class="seg" style="max-width:460px;">
+          <button type="button" id="btnModeBell" class="active">Çan Eğrisi (T-Skoru Simülatörü)</button>
+          <button type="button" id="btnModeAbs">Mutlak (Katalog / Baraj)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Sol: Ağırlıklar & Puanlar -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Ağırlıklar &amp; Not Girişleri</h2>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge b-emerald" id="weightSumBadge">Toplam: %100</span>
+              <button class="btn btn-sm" id="btnAddEvalItem">+ Kalem</button>
+            </div>
+          </div>
+          <div id="evalItemsList"></div>
+          <div id="bellControlsBox" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+            <div class="grid-2">
+              <div>
+                <label class="fl">Sınıf Ortalaması: <strong id="lblMu">50</strong></label>
+                <input type="range" id="rngMu" min="15" max="90" step="1" />
+              </div>
+              <div>
+                <label class="fl">Standart Sapma (σ): <strong id="lblSigma">15</strong></label>
+                <input type="range" id="rngSigma" min="5" max="30" step="1" />
+              </div>
+            </div>
+            <p class="text-muted" style="font-size:0.75rem; margin:8px 0 0;">
+              T-Skoru = <code>50 + 10 × (Puan − Ort) / σ</code>. Çan aralıkları üniversiteye ve hocalara göre değişiklik gösterebilir.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sağ: Sonuç & SVG Çan Eğrisi -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Canlı Sonuç &amp; Dağılım</h2>
+            <span class="badge b-primary" id="lblEstBadge">—</span>
+          </div>
+          <div id="bellResultBox"></div>
+          <div class="svg-box" id="bellSvgWrap" aria-label="Çan eğrisi dağılım grafiği"></div>
+          <button class="btn btn-emerald" id="btnApplyGradeToSim" style="width:100%; margin-top:12px;">
+            Bu Harf Notunu GANO Simülatörüne Aktar
+          </button>
+
+          <div style="margin-top:14px;">
+            <label class="fl" id="lblThreshTitle">Düzenlenebilir Eşikler (T-Skoru)</label>
+            <div class="grid-4" style="gap:6px;" id="threshGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:10px;">Finalden Kaç Almalıyım? Tablosu</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hedef Harf</th>
+                <th>Gerekli Eşik</th>
+                <th>Gereken Min. Final</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="targetFinalBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SEKME 3: KONU TAKİBİ ========== -->
+    <section id="tab-topics" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Konu Takibi (Vize / Final / Quiz)</h2>
+          <div class="btn-group">
+            <span class="badge b-emerald" id="topicProgressBadge">0/0 (%0)</span>
+            <button class="btn btn-sm btn-rose-soft" id="btnClearDoneTopics">Tamamlananları Temizle</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:end; margin-bottom:12px;">
+          <div>
+            <label class="fl" for="topicCourseSel">Ders Seç</label>
+            <select id="topicCourseSel"></select>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+              <span id="topicScopeLbl">İlerleme</span>
+              <span id="topicScopePct">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="topicScopeBar" style="width:0%; background:var(--emerald);"></div></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="btn-group" id="topicExamChips">
+            <button class="chip active" data-exam="ALL">Tümü</button>
+            <button class="chip" data-exam="Quiz">Quiz</button>
+            <button class="chip" data-exam="Vize">Vize</button>
+            <button class="chip" data-exam="Final">Final</button>
+          </div>
+          <div class="btn-group" id="topicBreakdown"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-3" style="align-items:end; margin-bottom:10px;">
+          <div style="grid-column: span 2;">
+            <label class="fl" for="inpTopicTitle">Tek Konu Ekle</label>
+            <input type="text" id="inpTopicTitle" placeholder="Örn: Ortalama Değer Teoremi" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <select id="selTopicExam" style="width:110px;">
+              <option value="Vize">Vize</option>
+              <option value="Final">Final</option>
+              <option value="Quiz">Quiz</option>
+            </select>
+            <button class="btn btn-indigo" id="btnAddTopic" style="flex:1;">Ekle</button>
+          </div>
+        </div>
+
+        <details>
+          <summary>Toplu Konu Yapıştır</summary>
+          <div style="margin-top:8px;">
+            <textarea id="txtBulkTopics" placeholder="Her satıra bir konu yaz veya yapıştır&#10;- Limit ve süreklilik&#10;- Türev uygulamaları"></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+              <select id="selBulkExam" style="max-width:140px;">
+                <option value="Vize">Vize</option>
+                <option value="Final">Final</option>
+                <option value="Quiz">Quiz</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnBulkAddTopics">Tüm Satırları Ekle</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div id="topicList"></div>
+      </div>
+    </section>
+
+    <!-- ========== SEKME 4: AYARLAR & PAYLAŞ ========== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Harf Notu Katsayı Baremi (AA–FF)</h2>
+          <div class="btn-group">
+            <button class="btn btn-sm" id="btnScaleStd">Standart / DEÜ (0.5 adımlı)</button>
+            <button class="btn btn-sm" id="btnScaleAlt">Alternatif (DC=1.0, DD=0.5)</button>
+          </div>
+        </div>
+        <div class="grid-4" id="scaleGrid" style="gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Sınav Geri Sayım Sayaçları</h2>
+          <button class="btn btn-sm btn-primary" id="btnAddCountdown">+ Sınav Ekle</button>
+        </div>
+        <div id="countdownList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">Yedekleme &amp; Arkadaşla Paylaşma</h2>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnExportJson">JSON Yedek İndir</button>
+          <button class="btn" id="btnImportFile">JSON Dosya Yükle</button>
+          <input type="file" id="fileImportInput" accept=".json,application/json" style="display:none;" />
+          <button class="btn" id="btnOpenPasteModal">Metin Yapıştırarak İçe Aktar</button>
+          <button class="btn btn-emerald" id="btnCopyShareTemplate">GANO'suz Ders Şablonu Kopyala</button>
+          <button class="btn btn-rose-soft" id="btnResetProfile">Mevcut Profili Sıfırla</button>
+        </div>
+        <p class="text-muted" style="font-size:0.79rem; margin:10px 0 0;">
+          <strong>GANO'suz Ders Şablonu Kopyala</strong> butonu kişisel GANO, kredi ve profil adını çıkararak sadece dersleri, kredileri ve konu listesini panoya kopyalar.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: DERS EKLE / DÜZENLE -->
+  <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="courseModalTitle">Yeni Ders Ekle</h3>
+        <button class="btn btn-sm" data-close="courseModal" aria-label="Kapat">Kapat</button>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div>
+          <label class="fl" for="mCode">Ders Kodu</label>
+          <input type="text" id="mCode" placeholder="Örn: MAT 2043" />
+        </div>
+        <div>
+          <label class="fl" for="mCat">Kategori</label>
+          <select id="mCat">
+            <option value="Bölüm">Bölüm</option>
+            <option value="Formasyon">Formasyon</option>
+            <option value="Seçmeli">Seçmeli</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="fl" for="mName">Ders Adı</label>
+        <input type="text" id="mName" placeholder="Örn: Analiz I" />
+      </div>
+      <div class="grid-3" style="gap:10px; margin-top:10px;">
+        <div>
+          <label class="fl" for="mTk">TK Kredisi</label>
+          <input type="text" id="mTk" inputmode="decimal" value="3" />
+        </div>
+        <div>
+          <label class="fl" for="mAkts">AKTS</label>
+          <input type="text" id="mAkts" inputmode="decimal" value="5" />
+        </div>
+        <div>
+          <label class="fl" for="mGrade">Beklenen Not</label>
+          <select id="mGrade"></select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; padding:12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border-soft);">
+        <label style="display:flex; align-items:center; gap:9px; font-weight:800; font-size:0.88rem; cursor:pointer;">
+          <input type="checkbox" id="mIsRetake" style="width:20px; height:20px; accent-color:var(--primary);" />
+          Tekrar Dersi mi? (Alttan / Not Yükseltme)
+        </label>
+        <div id="mRetakeBox" style="display:none; margin-top:10px;">
+          <label class="fl" for="mOldGrade">Önceki Harf Notu</label>
+          <select id="mOldGrade"></select>
+          <p class="text-muted" style="font-size:0.75rem; margin:6px 0 0;">
+            Tekrar dersinde kredi toplam krediye çift eklenmez; kalite puanına sadece <code>kredi × (yeniNot − eskiNot)</code> farkı eklenir.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-group" style="justify-content:flex-end; margin-top:16px;">
+        <button class="btn" data-close="courseModal">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveCourse">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: METİN / ŞABLON YAPIŞTIR -->
+  <div class="modal-backdrop" id="pasteModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Şablon / Yedek Yapıştır</h3>
+        <button class="btn btn-sm" data-close="pasteModal" aria-label="Kapat">Kapat</button>
+      </div>
+      <label class="fl" for="txtImportJson">JSON yedeğini veya paylaşılmış ders şablonunu yapıştır:</label>
+      <textarea id="txtImportJson" rows="6" placeholder='{"type":"gano-can-template","courses":[...]}'></textarea>
+      <div class="btn-group" style="justify-content:flex-end; margin-top:12px;">
+        <button class="btn" data-close="pasteModal">Vazgeç</button>
+        <button class="btn btn-primary" id="btnConfirmPasteImport">İçe Aktar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SINAV GERİ SAYIM EKLE -->
+  <div class="modal-backdrop" id="cdModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Sınav Geri Sayım Ekle</h3>
+        <button class="btn btn-sm" data-close="cdModal" aria-label="Kapat">Kapat</button>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div>
+          <label class="fl" for="cdCourse">Ders Adı / Kodu</label>
+          <input type="text" id="cdCourse" placeholder="Örn: MAT 2043 Analiz I" />
+        </div>
+        <div>
+          <label class="fl" for="cdType">Sınav Türü</label>
+          <select id="cdType">
+            <option value="Quiz">Quiz</option>
+            <option value="Vize">Vize</option>
+            <option value="Final" selected>Final</option>
+            <option value="Büt">Büt</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl" for="cdDate">Tarih</label>
+          <input type="date" id="cdDate" />
+        </div>
+        <div>
+          <label class="fl" for="cdTime">Saat</label>
+          <input type="time" id="cdTime" value="10:00" />
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:flex-end; margin-top:14px;">
+        <button class="btn" data-close="cdModal">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveCountdown">Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFİL ADI -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 id="profileModalTitle">Yeni Profil</h3>
+        <button class="btn btn-sm" data-close="profileModal" aria-label="Kapat">Kapat</button>
+      </div>
+      <label class="fl" for="inpProfileName">Profil Adı</label>
+      <input type="text" id="inpProfileName" placeholder="Örn: 2026 Güz Senaryosu" />
+      <div class="btn-group" style="justify-content:flex-end; margin-top:14px;">
+        <button class="btn" data-close="profileModal">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveProfileName">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ONAY -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:400px;">
+      <h3 style="margin:0 0 8px;">Onay</h3>
+      <p id="confirmMsg" class="text-muted" style="margin:0 0 16px; font-size:0.9rem;"></p>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button class="btn" data-close="confirmModal">Vazgeç</button>
+        <button class="btn btn-rose-soft" id="btnConfirmYes">Evet, Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ganoCanAsistan_v3";
+      const LEGACY_KEYS = ["deuMatAsistan_v2", "deuMatAsistan_v1", "deu_mat_asistan_v1"];
+
+      const LETTERS = ["AA", "BA", "BB", "CB", "CC", "DC", "DD", "FD", "FF"];
+      const THRESH_LETTERS = ["AA", "BA", "BB", "CB", "CC", "DC", "DD", "FD"];
+
+      const DEFAULT_SCALE_STD = { AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.5, DD: 1.0, FD: 0.5, FF: 0.0 };
+      const DEFAULT_SCALE_ALT = { AA: 4.0, BA: 3.5, BB: 3.0, CB: 2.5, CC: 2.0, DC: 1.0, DD: 0.5, FD: 0.0, FF: 0.0 };
+      const DEFAULT_ABS = { AA: 90, BA: 85, BB: 80, CB: 75, CC: 70, DC: 65, DD: 60, FD: 50 };
+      const DEFAULT_T   = { AA: 68, BA: 63, BB: 58, CB: 53, CC: 48, DC: 43, DD: 38, FD: 33 };
+
+      function uid(prefix = "id") {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function parseNum(v) {
+        if (v === null || v === undefined) return NaN;
+        const s = String(v).trim().replace(",", ".");
+        if (!s) return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function safeNum(v, fallback = 0) {
+        const n = parseNum(v);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function defaultEvalItems() {
+        return [
+          { id: uid("ev"), name: "Vize", weight: 30, scores: [50], mode: "avg", isFinal: false },
+          { id: uid("ev"), name: "Quiz", weight: 20, scores: [50], mode: "avg", isFinal: false },
+          { id: uid("ev"), name: "Final", weight: 50, scores: [50], mode: "avg", isFinal: true }
+        ];
+      }
+
+      function makeEmptyProfile(name = "Profilim") {
+        return {
+          id: uid("p"),
+          name,
+          prevGano: "",
+          prevCredits: "",
+          targetGano: "1.80",
+          creditMode: "TK",
+          scale: { ...DEFAULT_SCALE_STD },
+          courses: [],
+          topics: [],
+          countdowns: [],
+          selectedBellId: "__general__",
+          selectedTopicCourse: "ALL",
+          generalBell: {
+            mode: "bell",
+            mu: 50,
+            sigma: 15,
+            items: defaultEvalItems(),
+            absThresh: { ...DEFAULT_ABS },
+            tThresh: { ...DEFAULT_T }
+          }
+        };
+      }
+
+      function createCourseObj(data) {
+        return {
+          id: data.id || uid("c"),
+          code: data.code || "DERS",
+          name: data.name || "Yeni Ders",
+          category: data.category || "Bölüm",
+          tk: safeNum(data.tk, 3),
+          akts: safeNum(data.akts, 5),
+          grade: LETTERS.includes(data.grade) ? data.grade : "CC",
+          isRetake: !!data.isRetake,
+          oldGrade: LETTERS.includes(data.oldGrade) ? data.oldGrade : "FF",
+          excluded: !!data.excluded,
+          bell: data.bell || {
+            mode: "bell",
+            mu: 50,
+            sigma: 15,
+            items: defaultEvalItems(),
+            absThresh: { ...DEFAULT_ABS },
+            tThresh: { ...DEFAULT_T }
+          }
+        };
+      }
+
+      function getSample4Data() {
+        const c1 = createCourseObj({ code: "MAT101", name: "Matematik I", category: "Bölüm", tk: 4, akts: 6, grade: "CC" });
+        const c2 = createCourseObj({ code: "FIZ101", name: "Fizik I", category: "Bölüm", tk: 4, akts: 6, grade: "CB" });
+        const c3 = createCourseObj({ code: "PRG101", name: "Programlamaya Giriş", category: "Bölüm", tk: 3, akts: 5, grade: "BB" });
+        const c4 = createCourseObj({ code: "ING101", name: "İngilizce I", category: "Seçmeli", tk: 2, akts: 3, grade: "BA" });
+        const courses = [c1, c2, c3, c4];
+        const topics = [
+          { id: uid("t"), courseId: c1.id, title: "Limit ve süreklilik", exam: "Vize", done: false },
+          { id: uid("t"), courseId: c1.id, title: "Türev ve uygulamaları", exam: "Vize", done: false },
+          { id: uid("t"), courseId: c1.id, title: "İntegral teknikleri", exam: "Final", done: false },
+          { id: uid("t"), courseId: c2.id, title: "Vektörler ve kinematik", exam: "Vize", done: false },
+          { id: uid("t"), courseId: c2.id, title: "Newton yasaları", exam: "Vize", done: false },
+          { id: uid("t"), courseId: c2.id, title: "İş, enerji ve momentum", exam: "Final", done: false },
+          { id: uid("t"), courseId: c3.id, title: "Değişkenler, koşullar ve döngüler", exam: "Quiz", done: false },
+          { id: uid("t"), courseId: c3.id, title: "Fonksiyonlar ve diziler", exam: "Final", done: false },
+          { id: uid("t"), courseId: c4.id, title: "Akademik okuma ve kelime bilgisi", exam: "Vize", done: false },
+          { id: uid("t"), courseId: c4.id, title: "Paragraf yazma teknikleri", exam: "Final", done: false }
+        ];
+        return { courses, topics };
+      }
+
+      function getDeu8Data() {
+        const defs = [
+          ["mat2043", "MAT 2043", "Analiz I", "Bölüm", 5, 9, "DC"],
+          ["mat2039", "MAT 2039", "Diferansiyel Denklemler I", "Bölüm", 4, 7, "DC"],
+          ["mat2037", "MAT 2037", "Lineer Cebir I", "Bölüm", 4, 7, "CB"],
+          ["csc2201", "CSC 2201", "Algoritmalar ve Programlama", "Bölüm", 3, 5, "DD"],
+          ["frm0004", "FRM 0004", "Özel Öğretim Yöntemleri", "Formasyon", 3, 4, "CC"],
+          ["frm0008", "FRM 0008", "Öğretim Teknolojileri", "Formasyon", 2, 3, "BB"],
+          ["frm0001", "FRM 0001", "Eğitime Giriş", "Formasyon", 3, 4, "FD"],
+          ["frm0003", "FRM 0003", "Sınıf Yönetimi", "Formasyon", 2, 3, "FD"]
+        ];
+        const courses = defs.map(([id, code, name, category, tk, akts, grade]) =>
+          createCourseObj({ id, code, name, category, tk, akts, grade })
+        );
+        const tDefs = [
+          ["mat2043", "Gerçel sayılar ve tamlık özelliği", "Vize"],
+          ["mat2043", "Diziler ve yakınsaklık", "Vize"],
+          ["mat2043", "Limit, süreklilik ve türev", "Vize"],
+          ["mat2043", "Riemann integrali", "Final"],
+          ["mat2043", "Fonksiyon dizileri: noktasal ve düzgün yakınsaklık", "Final"],
+          ["mat2043", "Cauchy yakınsaklık kriteri", "Quiz"],
+          ["mat2039", "Adi/kısmi DD, mertebe ve doğrusallık", "Vize"],
+          ["mat2039", "Ayrılabilir ve tam diferansiyel denklemler", "Vize"],
+          ["mat2039", "Lineer ve Bernoulli denklemleri", "Vize"],
+          ["mat2039", "Yüksek mertebeden lineer denklemler", "Final"],
+          ["mat2037", "Gauss yok etme ve lineer sistem teorisi", "Vize"],
+          ["mat2037", "Matris işlemleri ve determinant", "Quiz"],
+          ["mat2037", "Vektör uzayları, baz ve boyut", "Final"],
+          ["mat2037", "Lineer dönüşümler", "Final"],
+          ["csc2201", "Algoritma mantığı ve akış şemaları", "Vize"],
+          ["csc2201", "Koşul yapıları ve döngüler", "Quiz"],
+          ["csc2201", "Fonksiyonlar ve özyineleme (recursion)", "Final"],
+          ["csc2201", "Arama ve sıralama algoritmaları", "Final"],
+          ["frm0004", "Öğretim ilkeleri ve hedef-kazanım", "Vize"],
+          ["frm0004", "Öğretim strateji, yöntem ve teknikleri", "Final"],
+          ["frm0008", "Görsel tasarım ilkeleri ve materyal geliştirme", "Vize"],
+          ["frm0008", "ASSURE öğretim tasarım modeli", "Final"],
+          ["frm0001", "Educare ve Educere kavramları", "Vize"],
+          ["frm0001", "Türk Milli Eğitim Sistemi temel ilkeleri", "Final"],
+          ["frm0003", "Sınıfın yapısal özellikleri ve iklimi", "Vize"],
+          ["frm0003", "Motivasyon ve zaman yönetimi", "Final"]
+        ];
+        const topics = tDefs.map(([courseId, title, exam]) => ({ id: uid("t"), courseId, title, exam, done: false }));
+        return { courses, topics };
+      }
+
+      function migrateLegacyIfPresent() {
+        for (const key of LEGACY_KEYS) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const old = JSON.parse(raw);
+            if (!old || !Array.isArray(old.courses)) continue;
+            const p = makeEmptyProfile("Kayıtlı Profilim");
+            p.prevGano = old.prevGano !== undefined && old.prevGano !== null ? String(old.prevGano) : "";
+            p.prevCredits = old.prevCredits !== undefined && old.prevCredits !== null ? String(old.prevCredits) : "";
+            p.targetGano = old.targetGano !== undefined && old.targetGano !== null ? String(old.targetGano) : "1.80";
+            p.courses = old.courses.map(oc => createCourseObj({
+              id: oc.id || uid("c"),
+              code: oc.code || "DERS",
+              name: oc.name || "Ders",
+              category: String(oc.category || "").toLowerCase().includes("formasyon") ? "Formasyon" : (oc.category || "Bölüm"),
+              tk: safeNum(oc.tk, 3),
+              akts: safeNum(oc.akts, 5),
+              grade: oc.grade === "NA" ? "FF" : (oc.grade || "CC"),
+              excluded: oc.active === false
+            }));
+            if (Array.isArray(old.topics)) {
+              p.topics = old.topics.map(t => ({
+                id: t.id || uid("t"),
+                courseId: t.courseId,
+                title: t.title || "Konu",
+                exam: t.exam || "Vize",
+                done: !!t.done
+              }));
+            }
+            const theme = old.theme === "dark" ? "dark" : (old.theme === "light" ? "light" : systemTheme());
+            return { version: 3, theme, activeProfileId: p.id, profiles: [p] };
+          } catch (e) { /* devam */ }
+        }
+        return null;
+      }
+
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function loadAppState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) { /* ignore */ }
+        const migrated = migrateLegacyIfPresent();
+        if (migrated) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
+          return migrated;
+        }
+        const first = makeEmptyProfile("Profilim");
+        return { version: 3, theme: systemTheme(), activeProfileId: first.id, profiles: [first] };
+      }
+
+      let app = loadAppState();
+      let activeTab = "overview";
+      let courseCategoryFilter = "Tümü";
+      let topicExamFilter = "ALL";
+      let editingCourseId = null;
+      let profileModalMode = "new";
+      let undoSnapshot = null;
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      function saveApp() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(app)); } catch (e) {}
+      }
+
+      function curProfile() {
+        let p = app.profiles.find(x => x.id === app.activeProfileId);
+        if (!p) {
+          p = app.profiles[0];
+          app.activeProfileId = p.id;
+        }
+        return p;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+      function askConfirm(msg, onYes) {
+        document.getElementById("confirmMsg").textContent = msg;
+        confirmCallback = onYes;
+        openModal("confirmModal");
+      }
+
+      function gradePt(letter, p = curProfile()) {
+        const s = p.scale || DEFAULT_SCALE_STD;
+        return Number.isFinite(Number(s[letter])) ? Number(s[letter]) : 0;
+      }
+
+      function courseCredit(c, p = curProfile()) {
+        return Math.max(0, p.creditMode === "AKTS" ? safeNum(c.akts, 0) : safeNum(c.tk, 0));
+      }
+
+      /* ===== EXACT MATH ENGINE ===== */
+      function computeStats(p, includeExcluded = false) {
+        const prevGano = Math.max(0, Math.min(4, safeNum(p.prevGano, 0)));
+        const prevCredits = Math.max(0, safeNum(p.prevCredits, 0));
+        const targetGano = Math.max(0, Math.min(4, safeNum(p.targetGano, 1.80)));
+        const baseQ = prevGano * prevCredits;
+
+        let addedCredits = 0;
+        let addedQDelta = 0;
+        let periodQ = 0;
+        let periodC = 0;
+        let retakeOldQ = 0;
+        let count = 0;
+
+        for (const c of p.courses) {
+          if (!includeExcluded && c.excluded) continue;
+          count++;
+          const cr = courseCredit(c, p);
+          const g = gradePt(c.grade, p);
+          periodC += cr;
+          periodQ += cr * g;
+          if (c.isRetake) {
+            const oldG = gradePt(c.oldGrade, p);
+            addedQDelta += cr * (g - oldG);
+            retakeOldQ += cr * oldG;
+          } else {
+            addedCredits += cr;
+            addedQDelta += cr * g;
+          }
+        }
+
+        const newTotalCredits = prevCredits + addedCredits;
+        const newQ = baseQ + addedQDelta;
+        const newGano = newTotalCredits > 0 ? newQ / newTotalCredits : 0;
+        const yano = periodC > 0 ? periodQ / periodC : 0;
+        const requiredTotalQ = targetGano * newTotalCredits;
+        const missingQ = requiredTotalQ - newQ; // > 0 eksik
+        const requiredPeriodQ = targetGano * newTotalCredits - baseQ + retakeOldQ;
+        const requiredYano = periodC > 0 ? requiredPeriodQ / periodC : 0;
+
+        return {
+          prevGano, prevCredits, targetGano, baseQ,
+          addedCredits, addedQDelta, periodQ, periodC,
+          newTotalCredits, newQ, newGano, yano,
+          requiredTotalQ, missingQ, requiredPeriodQ, requiredYano,
+          count,
+          prevEmpty: prevGano === 0 || prevCredits === 0
+        };
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", app.theme === "dark" ? "dark" : "light");
+        document.getElementById("themeLabel").textContent = app.theme === "dark" ? "Açık" : "Koyu";
+        const ico = document.getElementById("themeIcon");
+        ico.innerHTML = app.theme === "dark"
+          ? `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+
+      function renderProfiles() {
+        const sel = document.getElementById("profileSelect");
+        sel.innerHTML = app.profiles.map(p =>
+          `<option value="${esc(p.id)}" ${p.id === app.activeProfileId ? "selected" : ""}>${esc(p.name)}</option>`
+        ).join("");
+      }
+
+      /* ===== RENDER: OVERVIEW ===== */
+      function renderOverview() {
+        const p = curProfile();
+        document.getElementById("inpPrevGano").value = p.prevGano;
+        document.getElementById("inpPrevCredits").value = p.prevCredits;
+        document.getElementById("inpTargetGano").value = p.targetGano;
+        document.getElementById("lblPrevCredits").textContent = `Tamamlanan Kredi (${p.creditMode})`;
+        document.getElementById("btnUnitTK").classList.toggle("active", p.creditMode === "TK");
+        document.getElementById("btnUnitAKTS").classList.toggle("active", p.creditMode === "AKTS");
+
+        document.querySelectorAll("[data-target]").forEach(btn => {
+          const val = safeNum(btn.dataset.target, 0);
+          btn.classList.toggle("active", Math.abs(safeNum(p.targetGano, 1.80) - val) < 0.001);
+        });
+
+        const st = computeStats(p, false);
+        const stAll = computeStats(p, true);
+        const hasExcluded = p.courses.some(c => c.excluded);
+
+        document.getElementById("emptyGanoNote").innerHTML = st.prevEmpty
+          ? `<div class="banner bn-info" style="margin-top:10px;">Güncel GANO veya tamamlanan kredi boş/0 olduğu için yeni GANO, sadece bu dönemin YANO'su olarak hesaplanıyor.</div>`
+          : "";
+
+        document.getElementById("quickStartBox").style.display = p.courses.length === 0 ? "block" : "none";
+
+        const passed = st.missingQ <= 0.0001;
+        const delta = st.prevEmpty ? 0 : (st.newGano - st.prevGano);
+        const barPct = st.targetGano > 0 ? Math.max(0, Math.min(100, (st.newGano / st.targetGano) * 100)) : 0;
+
+        let reqYanoNote = st.periodC > 0 ? `Gereken min. YANO: <strong>${st.requiredYano.toFixed(2)}</strong>` : "Ders ekleyince hesaplanır";
+        if (st.periodC > 0 && st.requiredYano > 4.0001) {
+          reqYanoNote += ` <span class="text-rose">(Bu dönem tek başına yetmiyor)</span>`;
+        }
+
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="kpi ${p.courses.length === 0 ? "" : (passed ? "ok" : "warn")}">
+            <div class="kpi-label">Tahmini Yeni GANO</div>
+            <div class="kpi-value ${p.courses.length === 0 ? "" : (passed ? "text-emerald" : "text-amber")}">
+              <span>${st.newTotalCredits > 0 ? st.newGano.toFixed(2) : "—"}</span>
+              ${!st.prevEmpty && st.periodC > 0 ? `<span class="badge ${delta >= 0 ? "b-emerald" : "b-rose"}">${delta >= 0 ? "+" : ""}${delta.toFixed(2)}</span>` : ""}
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${barPct}%; background:${passed ? "var(--emerald)" : "var(--amber)"};"></div></div>
+            <div class="kpi-sub">Hedef: <strong>${st.targetGano.toFixed(2)}</strong></div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">Dönem Ortalaması (YANO)</div>
+            <div class="kpi-value">${st.periodC > 0 ? st.yano.toFixed(2) : "—"}</div>
+            <div class="kpi-sub">Dönem Kalite Puanı: <strong>${st.periodQ.toFixed(2)}</strong></div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">Toplam Kredi (${p.creditMode})</div>
+            <div class="kpi-value">${st.newTotalCredits}</div>
+            <div class="kpi-sub">Önceki: ${st.prevCredits} + Eklenen: ${st.addedCredits}</div>
+          </div>
+
+          <div class="kpi ${p.courses.length === 0 ? "" : (passed ? "ok" : "bad")}">
+            <div class="kpi-label">Hedefe Kalan Kalite Puanı</div>
+            <div class="kpi-value ${p.courses.length === 0 ? "" : (passed ? "text-emerald" : "text-rose")}">
+              ${st.newTotalCredits > 0 ? (passed ? "0.00" : `+${st.missingQ.toFixed(2)}`) : "—"}
+            </div>
+            <div class="kpi-sub">
+              ${st.newTotalCredits === 0 ? "Önce kredi veya ders gir" : (passed ? `Hedefin <strong>${Math.abs(st.missingQ).toFixed(2)}</strong> puan üstünde!` : reqYanoNote)}
+            </div>
+          </div>
+        `;
+
+        // Compare strip
+        const compareEl = document.getElementById("compareStrip");
+        if (hasExcluded) {
+          const diffG = st.newGano - stAll.newGano;
+          compareEl.innerHTML = `
+            <div class="compare-grid">
+              <div class="compare-box hl">
+                <div class="compare-lbl">Aktif Liste (Hariç Tutulanlar Dışı)</div>
+                <div class="compare-val">${st.newGano.toFixed(2)} <span style="font-size:0.75rem;">GANO</span></div>
+                <div class="compare-sub">${st.count} ders · ${st.periodC} ${p.creditMode} · YANO ${st.yano.toFixed(2)} · ${st.missingQ <= 0 ? "Hedef OK" : `+${st.missingQ.toFixed(2)} eksik`}</div>
+              </div>
+              <div class="compare-box">
+                <div class="compare-lbl">Tüm Dersler Dahil</div>
+                <div class="compare-val">${stAll.newGano.toFixed(2)} <span style="font-size:0.75rem;">GANO</span></div>
+                <div class="compare-sub">${stAll.count} ders · ${stAll.periodC} ${p.creditMode} · YANO ${stAll.yano.toFixed(2)} · ${stAll.missingQ <= 0 ? "Hedef OK" : `+${stAll.missingQ.toFixed(2)} eksik`}</div>
+              </div>
+              <div class="compare-box">
+                <div class="compare-lbl">Hariç Tutma Etkisi</div>
+                <div class="compare-val ${diffG >= 0 ? "text-emerald" : "text-rose"}">${diffG >= 0 ? "+" : ""}${diffG.toFixed(2)} GANO</div>
+                <div class="compare-sub">Aktif listede ${p.courses.length - st.count} ders hariç tutuldu.</div>
+              </div>
+            </div>
+          `;
+        } else {
+          compareEl.innerHTML = `<p class="text-muted" style="font-size:0.84rem; margin:0;">Bir dersi anahtarla hariç tutarak dersi bırakma/sildirme etkisini anında karşılaştırabilirsin.</p>`;
+        }
+
+        document.getElementById("btnUndoSmart").style.display = undoSnapshot ? "inline-flex" : "none";
+
+        // Filter & Course list
+        const q = document.getElementById("courseSearch").value.trim().toLowerCase();
+        const filtered = p.courses.filter(c => {
+          const matchText = !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+          const matchCat = courseCategoryFilter === "Tümü"
+            || (courseCategoryFilter === "Tekrar" ? c.isRetake : c.category === courseCategoryFilter);
+          return matchText && matchCat;
+        });
+
+        document.getElementById("courseCountBadge").textContent = `${p.courses.filter(c => !c.excluded).length} / ${p.courses.length} Aktif`;
+
+        const listEl = document.getElementById("courseList");
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="text-muted" style="text-align:center; padding:22px 8px; font-size:0.9rem;">${p.courses.length === 0 ? "Henüz ders eklenmedi. Yukarıdaki Hızlı Başlangıç veya + Yeni Ders Ekle butonunu kullan." : "Arama/filtreye uyan ders bulunamadı."}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(c => {
+          const catBadge = c.category === "Bölüm" ? "b-sky" : c.category === "Formasyon" ? "b-violet" : "b-gray";
+          return `
+            <div class="course-card ${c.excluded ? "excluded" : ""}">
+              <div>
+                <div class="c-code">${esc(c.code)}</div>
+                <div class="c-name">${esc(c.name)}</div>
+                <div class="c-meta">
+                  <span class="badge ${catBadge}">${esc(c.category)}</span>
+                  <span class="badge b-gray">${c.tk} TK / ${c.akts} AKTS</span>
+                  ${c.isRetake ? `<span class="badge b-amber">Tekrar (Eski: ${esc(c.oldGrade)})</span>` : ""}
+                </div>
+              </div>
+
+              <div class="grade-stepper" aria-label="${esc(c.code)} harf notu">
+                <button class="step-btn" data-step="-1" data-id="${esc(c.id)}" title="Notu düşür" aria-label="Notu düşür">−</button>
+                <select class="grade-sel" data-grade-id="${esc(c.id)}" aria-label="${esc(c.code)} harf notu seç">
+                  ${LETTERS.map(l => `<option value="${l}" ${l === c.grade ? "selected" : ""}>${l}</option>`).join("")}
+                </select>
+                <button class="step-btn" data-step="1" data-id="${esc(c.id)}" title="Notu yükselt" aria-label="Notu yükselt">+</button>
+              </div>
+
+              <button class="toggle-pill ${c.excluded ? "off" : "on"}" data-toggle-ex="${esc(c.id)}">
+                ${c.excluded ? "Hariç" : "Dahil"}
+              </button>
+
+              <div class="cc-actions" style="display:flex; gap:6px;">
+                <button class="btn btn-sm" data-edit-course="${esc(c.id)}" aria-label="Düzenle">Düzenle</button>
+                <button class="btn btn-sm btn-rose-soft" data-del-course="${esc(c.id)}" aria-label="Sil">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* ===== RENDER: BELL TAB ===== */
+      function getBellTarget() {
+        const p = curProfile();
+        if (p.selectedBellId !== "__general__") {
+          const c = p.courses.find(x => x.id === p.selectedBellId);
+          if (c) return { course: c, bell: c.bell };
+          p.selectedBellId = "__general__";
+        }
+        return { course: null, bell: p.generalBell };
+      }
+
+      function itemEffectiveScore(it) {
+        const vals = (it.scores || []).filter(v => Number.isFinite(parseNum(v))).map(v => Math.max(0, Math.min(100, parseNum(v))));
+        if (!vals.length) return 0;
+        if (it.mode === "max") return Math.max(...vals);
+        return vals.reduce((a, b) => a + b, 0) / vals.length;
+      }
+
+      function letterFromThresh(val, thresh) {
+        for (const l of THRESH_LETTERS) {
+          if (val >= safeNum(thresh[l], 999)) return l;
+        }
+        return "FF";
+      }
+
+      function renderBellSvg(mu, sigma, total, isBell) {
+        const w = 440, h = 150, padX = 24, baseY = 122;
+        const xMin = 0, xMax = 100;
+        const toX = x => padX + ((Math.max(xMin, Math.min(xMax, x)) - xMin) / (xMax - xMin)) * (w - padX * 2);
+        const s = Math.max(5, sigma);
+        const pts = [];
+        for (let x = 0; x <= 100; x += 2) {
+          const z = (x - mu) / s;
+          const y = Math.exp(-0.5 * z * z);
+          pts.push(`${toX(x).toFixed(1)},${(baseY - y * 92).toFixed(1)}`);
+        }
+        const stuX = toX(total);
+        const muX = toX(mu);
+        return `
+          <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Çan eğrisi grafiği">
+            <line x1="${padX}" y1="${baseY}" x2="${w - padX}" y2="${baseY}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+            <polyline fill="none" stroke="var(--primary)" stroke-width="2.6" points="${pts.join(" ")}"/>
+            <line x1="${muX}" y1="22" x2="${muX}" y2="${baseY}" stroke="var(--text-muted)" stroke-dasharray="4 4" stroke-width="1.4"/>
+            <text x="${muX}" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">Ort: ${mu}</text>
+            ${isBell ? `
+              <line x1="${stuX}" y1="26" x2="${stuX}" y2="${baseY}" stroke="var(--emerald)" stroke-width="2.4"/>
+              <circle cx="${stuX}" cy="26" r="4.5" fill="var(--emerald)"/>
+              <text x="${Math.max(46, Math.min(w - 46, stuX))}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--emerald)">Sen: ${total.toFixed(1)}</text>
+            ` : `
+              <line x1="${stuX}" y1="26" x2="${stuX}" y2="${baseY}" stroke="var(--amber)" stroke-width="2.4"/>
+              <circle cx="${stuX}" cy="26" r="4.5" fill="var(--amber)"/>
+              <text x="${Math.max(46, Math.min(w - 46, stuX))}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--amber)">Puan: ${total.toFixed(1)}</text>
+            `}
+            <text x="${padX}" y="${baseY + 18}" font-size="9" fill="var(--text-soft)">0</text>
+            <text x="${w - padX}" y="${baseY + 18}" text-anchor="end" font-size="9" fill="var(--text-soft)">100</text>
+          </svg>
+        `;
+      }
+
+      function renderBell() {
+        const p = curProfile();
+        const sel = document.getElementById("bellCourseSel");
+        sel.innerHTML = `<option value="__general__" ${p.selectedBellId === "__general__" ? "selected" : ""}>Hızlı / Genel Hesaplama</option>` +
+          p.courses.map(c => `<option value="${esc(c.id)}" ${p.selectedBellId === c.id ? "selected" : ""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("");
+
+        const { course, bell } = getBellTarget();
+        const isBell = bell.mode !== "abs";
+        document.getElementById("btnModeBell").classList.toggle("active", isBell);
+        document.getElementById("btnModeAbs").classList.toggle("active", !isBell);
+        document.getElementById("bellControlsBox").style.display = isBell ? "block" : "none";
+        document.getElementById("rngMu").value = bell.mu;
+        document.getElementById("lblMu").textContent = bell.mu;
+        document.getElementById("rngSigma").value = bell.sigma;
+        document.getElementById("lblSigma").textContent = bell.sigma;
+        document.getElementById("lblThreshTitle").textContent = isBell ? "Düzenlenebilir Eşikler (T-Skoru)" : "Düzenlenebilir Eşikler (Mutlak Puan)";
+
+        const list = document.getElementById("evalItemsList");
+        list.innerHTML = bell.items.map((it, idx) => {
+          const eff = itemEffectiveScore(it);
+          const first = safeNum(it.scores?.[0], 50);
+          return `
+            <div style="border:1px solid var(--border-soft); border-radius:12px; padding:10px; background:var(--surface-2); margin-bottom:8px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <input type="text" data-ev="name" data-idx="${idx}" value="${esc(it.name)}" style="max-width:160px; min-height:36px; font-weight:700;" aria-label="Kalem adı" />
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="badge b-gray">%</span>
+                  <input type="text" inputmode="decimal" data-ev="weight" data-idx="${idx}" value="${it.weight}" style="width:62px; min-height:36px; text-align:center; font-weight:700;" aria-label="Ağırlık" />
+                  ${it.isFinal ? `<span class="badge b-primary">Final</span>` : `<button class="btn btn-sm btn-rose-soft" data-ev-del="${idx}" aria-label="Sil">Sil</button>`}
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <input type="range" min="0" max="100" step="1" data-ev="slider" data-idx="${idx}" value="${Math.round(first)}" />
+                <input type="text" inputmode="decimal" data-ev="scores" data-idx="${idx}" value="${esc((it.scores || []).join(", "))}" style="width:110px; min-height:36px; text-align:center;" title="Virgülle birden fazla not girebilirsin" aria-label="Puan veya virgülle notlar" />
+              </div>
+              ${(it.scores || []).length > 1 || String(it.name).toLowerCase().includes("quiz") ? `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.74rem; color:var(--text-muted);">
+                  <span>Çoklu not için virgül kullan (ör. 60, 80) · Etkin: <strong>${eff.toFixed(1)}</strong></span>
+                  <select data-ev="mode" data-idx="${idx}" style="width:128px; min-height:30px; padding:2px 6px; font-size:0.74rem;">
+                    <option value="avg" ${it.mode === "avg" ? "selected" : ""}>Ortalama</option>
+                    <option value="max" ${it.mode === "max" ? "selected" : ""}>En Yüksek</option>
+                  </select>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const thresh = isBell ? bell.tThresh : bell.absThresh;
+        document.getElementById("threshGrid").innerHTML = THRESH_LETTERS.map(l => `
+          <div>
+            <label class="fl">${l}</label>
+            <input type="text" inputmode="decimal" data-th="${l}" value="${thresh[l]}" style="min-height:36px; padding:4px; text-align:center; font-weight:700;" />
+          </div>
+        `).join("");
+
+        const applyBtn = document.getElementById("btnApplyGradeToSim");
+        applyBtn.disabled = !course;
+        applyBtn.style.opacity = course ? "1" : "0.5";
+
+        updateBellLive();
+      }
+
+      function updateBellLive() {
+        const { bell } = getBellTarget();
+        const isBell = bell.mode !== "abs";
+        const wSum = bell.items.reduce((a, b) => a + safeNum(b.weight, 0), 0);
+        const wBadge = document.getElementById("weightSumBadge");
+        wBadge.textContent = `Toplam: %${wSum}`;
+        wBadge.className = "badge " + (Math.abs(wSum - 100) < 0.01 ? "b-emerald" : "b-rose");
+
+        let total = 0;
+        let nonFinalContrib = 0;
+        let finalWeight = 0;
+        bell.items.forEach(it => {
+          const w = safeNum(it.weight, 0);
+          const sc = itemEffectiveScore(it);
+          total += (sc * w) / 100;
+          if (it.isFinal) finalWeight += w;
+          else nonFinalContrib += (sc * w) / 100;
+        });
+
+        const mu = safeNum(bell.mu, 50);
+        const sigma = Math.max(1, safeNum(bell.sigma, 15));
+        const tScore = 50 + 10 * ((total - mu) / sigma);
+        const thresh = isBell ? bell.tThresh : bell.absThresh;
+        const est = letterFromThresh(isBell ? tScore : total, thresh);
+
+        document.getElementById("lblEstBadge").textContent = `Tahmini: ${est}`;
+        document.getElementById("btnApplyGradeToSim").dataset.letter = est;
+
+        document.getElementById("bellResultBox").innerHTML = `
+          <div class="banner bn-info" style="margin-top:0;">
+            <div>
+              Toplam Ağırlıklı Puan: <strong>${total.toFixed(2)}</strong>
+              ${isBell ? ` · T-Skoru: <strong>${tScore.toFixed(2)}</strong>` : ""}<br/>
+              Tahmini Harf Notu: <strong style="font-size:1.18rem;">${est}</strong>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("bellSvgWrap").innerHTML = renderBellSvg(mu, sigma, total, isBell);
+
+        document.getElementById("targetFinalBody").innerHTML = THRESH_LETTERS.map(l => {
+          const thVal = safeNum(thresh[l], 50);
+          const reqTotal = isBell ? (mu + ((thVal - 50) / 10) * sigma) : thVal;
+          const reqFin = finalWeight > 0 ? ((reqTotal - nonFinalContrib) * 100) / finalWeight : 999;
+          let txt = "", cls = "b-primary", stText = "Hedeflenebilir";
+          if (finalWeight <= 0) { txt = "Final kalemi yok"; cls = "b-gray"; stText = "—"; }
+          else if (reqFin <= 0) { txt = "0"; cls = "b-emerald"; stText = "Garantide"; }
+          else if (reqFin > 100) { txt = reqFin.toFixed(1); cls = "b-rose"; stText = "Ulaşılamaz"; }
+          else { txt = reqFin.toFixed(1); cls = "b-sky"; stText = "Hedeflenebilir"; }
+          return `
+            <tr>
+              <td><strong>${l}</strong></td>
+              <td>${isBell ? `T ≥ ${thVal} (≈ ${reqTotal.toFixed(1)})` : `${thVal} puan`}</td>
+              <td><strong>${txt}</strong></td>
+              <td><span class="badge ${cls}">${stText}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      /* ===== RENDER: TOPICS ===== */
+      function renderTopics() {
+        const p = curProfile();
+        const sel = document.getElementById("topicCourseSel");
+        sel.innerHTML = `<option value="ALL" ${p.selectedTopicCourse === "ALL" ? "selected" : ""}>Tüm Dersler</option>` +
+          p.courses.map(c => `<option value="${esc(c.id)}" ${p.selectedTopicCourse === c.id ? "selected" : ""}>${esc(c.code)} — ${esc(c.name)}</option>`).join("");
+
+        const scoped = p.selectedTopicCourse === "ALL"
+          ? p.topics
+          : p.topics.filter(t => t.courseId === p.selectedTopicCourse);
+        const done = scoped.filter(t => t.done).length;
+        const pct = scoped.length ? Math.round((done / scoped.length) * 100) : 0;
+
+        document.getElementById("topicProgressBadge").textContent = `${done}/${scoped.length} (%${pct})`;
+        document.getElementById("topicScopeLbl").textContent = `Tamamlanan: ${done} / ${scoped.length}`;
+        document.getElementById("topicScopePct").textContent = `${pct}%`;
+        document.getElementById("topicScopeBar").style.width = `${pct}%`;
+
+        const qCnt = scoped.filter(t => t.exam === "Quiz").length;
+        const vCnt = scoped.filter(t => t.exam === "Vize").length;
+        const fCnt = scoped.filter(t => t.exam === "Final").length;
+        document.getElementById("topicBreakdown").innerHTML = `
+          <span class="badge b-violet">Quiz: ${qCnt}</span>
+          <span class="badge b-sky">Vize: ${vCnt}</span>
+          <span class="badge b-amber">Final: ${fCnt}</span>
+        `;
+
+        document.querySelectorAll("#topicExamChips .chip").forEach(ch => {
+          ch.classList.toggle("active", ch.dataset.exam === topicExamFilter);
+        });
+
+        const list = scoped.filter(t => topicExamFilter === "ALL" || t.exam === topicExamFilter);
+        const cMap = Object.fromEntries(p.courses.map(c => [c.id, c.code]));
+        const el = document.getElementById("topicList");
+        if (list.length === 0) {
+          el.innerHTML = `<div class="text-muted" style="text-align:center; padding:18px;">Bu görünümde henüz konu yok. Yukarıdan tekli ekleyebilir veya toplu yapıştırabilirsin.</div>`;
+          return;
+        }
+        el.innerHTML = list.map(t => `
+          <div class="topic-row ${t.done ? "done" : ""}">
+            <input type="checkbox" class="topic-cb" data-tid="${esc(t.id)}" ${t.done ? "checked" : ""} aria-label="Konuyu tamamlandı işaretle" />
+            <div style="flex:1; min-width:0;">
+              <div class="t-title">${esc(t.title)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
+                <span class="badge b-gray">${esc(cMap[t.courseId] || "Genel")}</span>
+                <span class="badge ${t.exam === "Vize" ? "b-sky" : t.exam === "Quiz" ? "b-violet" : "b-amber"}">${esc(t.exam)}</span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-rose-soft" data-tdel="${esc(t.id)}" aria-label="Konuyu sil">Sil</button>
+          </div>
+        `).join("");
+      }
+
+      /* ===== RENDER: SETTINGS ===== */
+      function renderSettings() {
+        const p = curProfile();
+        document.getElementById("scaleGrid").innerHTML = LETTERS.map(l => `
+          <div>
+            <label class="fl">${l}</label>
+            <input type="text" inputmode="decimal" data-scale="${l}" value="${p.scale[l]}" style="text-align:center; font-weight:700;" />
+          </div>
+        `).join("");
+
+        const cdEl = document.getElementById("countdownList");
+        if (!p.countdowns || p.countdowns.length === 0) {
+          cdEl.innerHTML = `<p class="text-muted" style="font-size:0.86rem; margin:0;">Henüz sınav geri sayımı eklenmedi.</p>`;
+          return;
+        }
+        const now = new Date();
+        cdEl.innerHTML = p.countdowns.map(cd => {
+          const dt = new Date(`${cd.date}T${cd.time || "10:00"}:00`);
+          const diff = dt - now;
+          let remain = "Tarih bekleniyor";
+          if (!isNaN(diff)) {
+            if (diff <= 0) remain = "Sınav geçti";
+            else {
+              const d = Math.floor(diff / 86400000);
+              const h = Math.floor((diff % 86400000) / 3600000);
+              remain = `${d} gün ${h} saat kaldı`;
+            }
+          }
+          return `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border:1px solid var(--border-soft); border-radius:12px; background:var(--surface-2); margin-bottom:8px;">
+              <div>
+                <strong>${esc(cd.course)}</strong>
+                <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+                  <span class="badge b-primary">${esc(cd.type)}</span>
+                  <span class="badge b-gray">${esc(cd.date)} ${esc(cd.time || "")}</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge b-emerald">${remain}</span>
+                <button class="btn btn-sm btn-rose-soft" data-cd-del="${esc(cd.id)}">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderProfiles();
+        renderOverview();
+        renderBell();
+        renderTopics();
+        renderSettings();
+      }
+
+      /* ===== EVENTS ===== */
+      // Tabs
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".nav-btn").forEach(b => {
+            const act = b.dataset.tab === activeTab;
+            b.classList.toggle("active", act);
+            b.setAttribute("aria-selected", act ? "true" : "false");
+          });
+          document.querySelectorAll(".tab-panel").forEach(pn => {
+            pn.classList.toggle("active", pn.id === "tab-" + activeTab);
+          });
+          if (activeTab === "bell") renderBell();
+          if (activeTab === "topics") renderTopics();
+          if (activeTab === "settings") renderSettings();
+        });
+      });
+
+      // Theme
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        app.theme = app.theme === "dark" ? "light" : "dark";
+        saveApp();
+        applyTheme();
+      });
+
+      // Profiles
+      document.getElementById("profileSelect").addEventListener("change", e => {
+        app.activeProfileId = e.target.value;
+        undoSnapshot = null;
+        saveApp();
+        renderAll();
+      });
+      document.getElementById("btnNewProfile").addEventListener("click", () => {
+        profileModalMode = "new";
+        document.getElementById("profileModalTitle").textContent = "Yeni Profil Oluştur";
+        document.getElementById("inpProfileName").value = "";
+        openModal("profileModal");
+      });
+      document.getElementById("btnRenameProfile").addEventListener("click", () => {
+        profileModalMode = "rename";
+        document.getElementById("profileModalTitle").textContent = "Profili Yeniden Adlandır";
+        document.getElementById("inpProfileName").value = curProfile().name;
+        openModal("profileModal");
+      });
+      document.getElementById("btnSaveProfileName").addEventListener("click", () => {
+        const name = document.getElementById("inpProfileName").value.trim();
+        if (!name) { showToast("Bir profil adı yaz."); return; }
+        if (profileModalMode === "new") {
+          const np = makeEmptyProfile(name);
+          app.profiles.push(np);
+          app.activeProfileId = np.id;
+          showToast(`"${name}" profili oluşturuldu.`);
+        } else {
+          curProfile().name = name;
+          showToast("Profil adı güncellendi.");
+        }
+        saveApp();
+        closeModal("profileModal");
+        renderAll();
+      });
+      document.getElementById("btnDeleteProfile").addEventListener("click", () => {
+        if (app.profiles.length <= 1) { showToast("En az bir profil kalmalıdır."); return; }
+        const p = curProfile();
+        askConfirm(`"${p.name}" profili ve içindeki tüm veriler silinecek.`, () => {
+          app.profiles = app.profiles.filter(x => x.id !== p.id);
+          app.activeProfileId = app.profiles[0].id;
+          saveApp();
+          renderAll();
+          showToast("Profil silindi.");
+        });
+      });
+
+      // Top GANO inputs
+      document.getElementById("inpPrevGano").addEventListener("input", e => {
+        curProfile().prevGano = e.target.value;
+        saveApp();
+        renderOverview();
+      });
+      document.getElementById("inpPrevCredits").addEventListener("input", e => {
+        curProfile().prevCredits = e.target.value;
+        saveApp();
+        renderOverview();
+      });
+      document.getElementById("inpTargetGano").addEventListener("input", e => {
+        curProfile().targetGano = e.target.value;
+        saveApp();
+        renderOverview();
+      });
+      document.querySelectorAll("[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          curProfile().targetGano = btn.dataset.target;
+          saveApp();
+          renderOverview();
+        });
+      });
+      document.getElementById("btnUnitTK").addEventListener("click", () => {
+        curProfile().creditMode = "TK"; saveApp(); renderOverview();
+      });
+      document.getElementById("btnUnitAKTS").addEventListener("click", () => {
+        curProfile().creditMode = "AKTS"; saveApp(); renderOverview();
+      });
+
+      // Quick start
+      document.getElementById("qsAddFirst").addEventListener("click", () => openCourseModal(null));
+      document.getElementById("qsLoadSample4").addEventListener("click", () => {
+        const p = curProfile();
+        const data = getSample4Data();
+        p.courses.push(...data.courses);
+        p.topics.push(...data.topics);
+        saveApp(); renderAll();
+        showToast("4 dersli örnek dönem yüklendi (GANO bilgin korundu).");
+      });
+      document.getElementById("qsLoadDeu8").addEventListener("click", () => {
+        const p = curProfile();
+        const data = getDeu8Data();
+        p.courses.push(...data.courses);
+        p.topics.push(...data.topics);
+        saveApp(); renderAll();
+        showToast("DEÜ Mat 8 ders şablonu yüklendi (GANO bilgin korundu).");
+      });
+      document.getElementById("qsPasteTemplate").addEventListener("click", () => openModal("pasteModal"));
+
+      // Smart target scenario
+      document.getElementById("btnSmartTarget").addEventListener("click", () => {
+        const p = curProfile();
+        const activeCourses = p.courses.filter(c => !c.excluded);
+        if (!activeCourses.length) { showToast("Önce en az bir aktif ders ekle."); return; }
+        let st = computeStats(p, false);
+        const box = document.getElementById("smartSummary");
+        if (st.missingQ <= 0.0001) {
+          box.innerHTML = `<div class="banner bn-ok">Zaten <strong>${st.targetGano.toFixed(2)}</strong> hedefinin üzerindesin!</div>`;
+          return;
+        }
+        undoSnapshot = JSON.stringify(p.courses.map(c => ({ id: c.id, grade: c.grade })));
+        const changes = [];
+        let guard = 0;
+        while (st.missingQ > 0.0001 && guard < 80) {
+          guard++;
+          const cands = p.courses.filter(c => !c.excluded && LETTERS.indexOf(c.grade) > 0);
+          if (!cands.length) break;
+          cands.sort((a, b) => {
+            const cb = courseCredit(b, p), ca = courseCredit(a, p);
+            if (cb !== ca) return cb - ca;
+            return gradePt(a.grade, p) - gradePt(b.grade, p);
+          });
+          const pick = cands[0];
+          const from = pick.grade;
+          const idx = LETTERS.indexOf(from);
+          const to = LETTERS[Math.max(0, idx - 1)];
+          pick.grade = to;
+          changes.push(`${pick.code}: ${from}→${to}`);
+          st = computeStats(p, false);
+        }
+        saveApp();
+        renderOverview();
+        const ok = st.missingQ <= 0.0001;
+        box.innerHTML = `<div class="banner ${ok ? "bn-ok" : "bn-warn"}">
+          <div>
+            <strong>${ok ? "Hedefe ulaşıldı!" : "Tüm dersler AA olsa bile hedefe ulaşılamıyor."}</strong>
+            Yeni GANO: <strong>${st.newGano.toFixed(2)}</strong><br/>
+            Değişiklikler (${changes.length}): ${esc(changes.join(", "))}
+          </div>
+        </div>`;
+      });
+
+      document.getElementById("btnUndoSmart").addEventListener("click", () => {
+        if (!undoSnapshot) return;
+        const p = curProfile();
+        const old = JSON.parse(undoSnapshot);
+        old.forEach(o => {
+          const c = p.courses.find(x => x.id === o.id);
+          if (c) c.grade = o.grade;
+        });
+        undoSnapshot = null;
+        document.getElementById("smartSummary").innerHTML = "";
+        saveApp();
+        renderOverview();
+        showToast("Senaryo geri alındı.");
+      });
+
+      // Course search & filters
+      document.getElementById("courseSearch").addEventListener("input", renderOverview);
+      document.getElementById("catFilters").addEventListener("click", e => {
+        const ch = e.target.closest("[data-cat]");
+        if (!ch) return;
+        courseCategoryFilter = ch.dataset.cat;
+        document.querySelectorAll("#catFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.cat === courseCategoryFilter));
+        renderOverview();
+      });
+
+      // Course modal
+      function openCourseModal(course) {
+        editingCourseId = course ? course.id : null;
+        document.getElementById("courseModalTitle").textContent = course ? "Dersi Düzenle" : "Yeni Ders Ekle";
+        document.getElementById("mGrade").innerHTML = LETTERS.map(l => `<option value="${l}">${l}</option>`).join("");
+        document.getElementById("mOldGrade").innerHTML = LETTERS.map(l => `<option value="${l}">${l}</option>`).join("");
+        document.getElementById("mCode").value = course ? course.code : "";
+        document.getElementById("mName").value = course ? course.name : "";
+        document.getElementById("mCat").value = course ? course.category : "Bölüm";
+        document.getElementById("mTk").value = course ? course.tk : "3";
+        document.getElementById("mAkts").value = course ? course.akts : "5";
+        document.getElementById("mGrade").value = course ? course.grade : "CC";
+        document.getElementById("mIsRetake").checked = course ? !!course.isRetake : false;
+        document.getElementById("mOldGrade").value = course ? (course.oldGrade || "FF") : "FF";
+        document.getElementById("mRetakeBox").style.display = document.getElementById("mIsRetake").checked ? "block" : "none";
+        openModal("courseModal");
+      }
+
+      document.getElementById("btnOpenAddCourse").addEventListener("click", () => openCourseModal(null));
+      document.getElementById("mIsRetake").addEventListener("change", e => {
+        document.getElementById("mRetakeBox").style.display = e.target.checked ? "block" : "none";
+      });
+      document.getElementById("btnSaveCourse").addEventListener("click", () => {
+        const code = document.getElementById("mCode").value.trim();
+        const name = document.getElementById("mName").value.trim();
+        if (!code || !name) { showToast("Ders kodu ve adı gerekli."); return; }
+        const p = curProfile();
+        const payload = {
+          code,
+          name,
+          category: document.getElementById("mCat").value,
+          tk: Math.max(0, safeNum(document.getElementById("mTk").value, 3)),
+          akts: Math.max(0, safeNum(document.getElementById("mAkts").value, 5)),
+          grade: document.getElementById("mGrade").value,
+          isRetake: document.getElementById("mIsRetake").checked,
+          oldGrade: document.getElementById("mOldGrade").value
+        };
+        if (editingCourseId) {
+          const c = p.courses.find(x => x.id === editingCourseId);
+          if (c) Object.assign(c, payload);
+          showToast("Ders güncellendi.");
+        } else {
+          p.courses.push(createCourseObj(payload));
+          showToast("Ders eklendi.");
+        }
+        saveApp();
+        closeModal("courseModal");
+        renderAll();
+      });
+
+      // Course list delegation
+      document.getElementById("courseList").addEventListener("click", e => {
+        const p = curProfile();
+        const stepBtn = e.target.closest("[data-step]");
+        if (stepBtn) {
+          const c = p.courses.find(x => x.id === stepBtn.dataset.id);
+          if (!c) return;
+          const idx = LETTERS.indexOf(c.grade);
+          const dir = Number(stepBtn.dataset.step); // +1 yükselt -> index azalır
+          const next = Math.max(0, Math.min(LETTERS.length - 1, idx - dir));
+          c.grade = LETTERS[next];
+          saveApp(); renderOverview(); return;
+        }
+        const tog = e.target.closest("[data-toggle-ex]");
+        if (tog) {
+          const c = p.courses.find(x => x.id === tog.dataset.toggleEx);
+          if (!c) return;
+          c.excluded = !c.excluded;
+          saveApp(); renderOverview(); return;
+        }
+        const ed = e.target.closest("[data-edit-course]");
+        if (ed) {
+          const c = p.courses.find(x => x.id === ed.dataset.editCourse);
+          if (c) openCourseModal(c);
+          return;
+        }
+        const del = e.target.closest("[data-del-course]");
+        if (del) {
+          const c = p.courses.find(x => x.id === del.dataset.delCourse);
+          if (!c) return;
+          askConfirm(`"${c.code} — ${c.name}" dersi ve ona bağlı konular silinsin mi?`, () => {
+            p.courses = p.courses.filter(x => x.id !== c.id);
+            p.topics = p.topics.filter(t => t.courseId !== c.id);
+            saveApp(); renderAll();
+            showToast("Ders silindi.");
+          });
+        }
+      });
+      document.getElementById("courseList").addEventListener("change", e => {
+        const id = e.target.dataset.gradeId;
+        if (!id) return;
+        const c = curProfile().courses.find(x => x.id === id);
+        if (!c) return;
+        c.grade = e.target.value;
+        saveApp(); renderOverview();
+      });
+
+      // Bell tab events
+      document.getElementById("bellCourseSel").addEventListener("change", e => {
+        curProfile().selectedBellId = e.target.value;
+        saveApp(); renderBell();
+      });
+      document.getElementById("btnModeBell").addEventListener("click", () => {
+        getBellTarget().bell.mode = "bell"; saveApp(); renderBell();
+      });
+      document.getElementById("btnModeAbs").addEventListener("click", () => {
+        getBellTarget().bell.mode = "abs"; saveApp(); renderBell();
+      });
+      document.getElementById("btnAddEvalItem").addEventListener("click", () => {
+        getBellTarget().bell.items.push({ id: uid("ev"), name: "Ödev / Proje", weight: 10, scores: [70], mode: "avg", isFinal: false });
+        saveApp(); renderBell();
+      });
+      document.getElementById("rngMu").addEventListener("input", e => {
+        const b = getBellTarget().bell;
+        b.mu = safeNum(e.target.value, 50);
+        document.getElementById("lblMu").textContent = b.mu;
+        saveApp(); updateBellLive();
+      });
+      document.getElementById("rngSigma").addEventListener("input", e => {
+        const b = getBellTarget().bell;
+        b.sigma = safeNum(e.target.value, 15);
+        document.getElementById("lblSigma").textContent = b.sigma;
+        saveApp(); updateBellLive();
+      });
+      document.getElementById("evalItemsList").addEventListener("input", e => {
+        const idx = Number(e.target.dataset.idx);
+        const type = e.target.dataset.ev;
+        if (!type || !Number.isFinite(idx)) return;
+        const it = getBellTarget().bell.items[idx];
+        if (!it) return;
+        if (type === "name") it.name = e.target.value;
+        else if (type === "weight") it.weight = Math.max(0, safeNum(e.target.value, 0));
+        else if (type === "slider") {
+          it.scores = [safeNum(e.target.value, 0)];
+          const scInput = document.querySelector(`[data-ev="scores"][data-idx="${idx}"]`);
+          if (scInput) scInput.value = String(it.scores[0]);
+        } else if (type === "scores") {
+          it.scores = e.target.value.split(",").map(s => s.trim()).filter(Boolean).map(s => safeNum(s, 0));
+        } else if (type === "mode") it.mode = e.target.value;
+        saveApp(); updateBellLive();
+      });
+      document.getElementById("evalItemsList").addEventListener("click", e => {
+        const del = e.target.closest("[data-ev-del]");
+        if (!del) return;
+        getBellTarget().bell.items.splice(Number(del.dataset.evDel), 1);
+        saveApp(); renderBell();
+      });
+      document.getElementById("threshGrid").addEventListener("input", e => {
+        const l = e.target.dataset.th; if (!l) return;
+        const b = getBellTarget().bell;
+        const target = b.mode !== "abs" ? b.tThresh : b.absThresh;
+        target[l] = safeNum(e.target.value, 0);
+        saveApp(); updateBellLive();
+      });
+      document.getElementById("btnApplyGradeToSim").addEventListener("click", e => {
+        const { course } = getBellTarget();
+        const l = e.target.dataset.letter;
+        if (!course || !l) return;
+        course.grade = l;
+        saveApp(); renderOverview();
+        showToast(`${course.code} harf notu ${l} olarak güncellendi.`);
+      });
+
+      // Topics events
+      document.getElementById("topicCourseSel").addEventListener("change", e => {
+        curProfile().selectedTopicCourse = e.target.value; saveApp(); renderTopics();
+      });
+      document.getElementById("topicExamChips").addEventListener("click", e => {
+        const ch = e.target.closest("[data-exam]"); if (!ch) return;
+        topicExamFilter = ch.dataset.exam; renderTopics();
+      });
+      document.getElementById("btnAddTopic").addEventListener("click", () => {
+        const title = document.getElementById("inpTopicTitle").value.trim();
+        if (!title) { showToast("Konu başlığı yaz."); return; }
+        const p = curProfile();
+        const cid = p.selectedTopicCourse === "ALL" ? (p.courses[0]?.id || "general") : p.selectedTopicCourse;
+        p.topics.unshift({ id: uid("t"), courseId: cid, title, exam: document.getElementById("selTopicExam").value, done: false });
+        document.getElementById("inpTopicTitle").value = "";
+        saveApp(); renderTopics();
+      });
+      document.getElementById("btnBulkAddTopics").addEventListener("click", () => {
+        const lines = document.getElementById("txtBulkTopics").value.split(/\r?\n/)
+          .map(l => l.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean);
+        if (!lines.length) { showToast("Eklenecek satır bulunamadı."); return; }
+        const p = curProfile();
+        const cid = p.selectedTopicCourse === "ALL" ? (p.courses[0]?.id || "general") : p.selectedTopicCourse;
+        const ex = document.getElementById("selBulkExam").value;
+        lines.forEach(title => p.topics.push({ id: uid("t"), courseId: cid, title, exam: ex, done: false }));
+        document.getElementById("txtBulkTopics").value = "";
+        saveApp(); renderTopics();
+        showToast(`${lines.length} konu eklendi.`);
+      });
+      document.getElementById("topicList").addEventListener("change", e => {
+        const id = e.target.dataset.tid; if (!id) return;
+        const t = curProfile().topics.find(x => x.id === id);
+        if (t) { t.done = e.target.checked; saveApp(); renderTopics(); }
+      });
+      document.getElementById("topicList").addEventListener("click", e => {
+        const del = e.target.closest("[data-tdel]"); if (!del) return;
+        const p = curProfile();
+        p.topics = p.topics.filter(t => t.id !== del.dataset.tdel);
+        saveApp(); renderTopics();
+      });
+      document.getElementById("btnClearDoneTopics").addEventListener("click", () => {
+        const p = curProfile();
+        const before = p.topics.length;
+        p.topics = p.topics.filter(t => !t.done);
+        if (before === p.topics.length) { showToast("Tamamlanan konu yok."); return; }
+        saveApp(); renderTopics();
+        showToast(`${before - p.topics.length} tamamlanan konu temizlendi.`);
+      });
+
+      // Settings events
+      document.getElementById("scaleGrid").addEventListener("input", e => {
+        const l = e.target.dataset.scale; if (!l) return;
+        curProfile().scale[l] = Math.max(0, Math.min(4, safeNum(e.target.value, 0)));
+        saveApp(); renderOverview();
+      });
+      document.getElementById("btnScaleStd").addEventListener("click", () => {
+        curProfile().scale = { ...DEFAULT_SCALE_STD }; saveApp(); renderSettings(); renderOverview();
+        showToast("Standart / DEÜ baremi uygulandı.");
+      });
+      document.getElementById("btnScaleAlt").addEventListener("click", () => {
+        curProfile().scale = { ...DEFAULT_SCALE_ALT }; saveApp(); renderSettings(); renderOverview();
+        showToast("Alternatif barem uygulandı.");
+      });
+
+      document.getElementById("btnAddCountdown").addEventListener("click", () => {
+        document.getElementById("cdCourse").value = "";
+        document.getElementById("cdDate").value = "";
+        openModal("cdModal");
+      });
+      document.getElementById("btnSaveCountdown").addEventListener("click", () => {
+        const course = document.getElementById("cdCourse").value.trim();
+        const date = document.getElementById("cdDate").value;
+        if (!course || !date) { showToast("Ders adı ve tarih seç."); return; }
+        curProfile().countdowns.push({
+          id: uid("cd"), course,
+          type: document.getElementById("cdType").value,
+          date, time: document.getElementById("cdTime").value || "10:00"
+        });
+        saveApp(); closeModal("cdModal"); renderSettings();
+        showToast("Sınav geri sayımı eklendi.");
+      });
+      document.getElementById("countdownList").addEventListener("click", e => {
+        const del = e.target.closest("[data-cd-del]"); if (!del) return;
+        const p = curProfile();
+        p.countdowns = p.countdowns.filter(x => x.id !== del.dataset.cdDel);
+        saveApp(); renderSettings();
+      });
+
+      // Export / Import / Share
+      function importParsedObject(obj) {
+        if (!obj || typeof obj !== "object") throw new Error("Geçersiz veri");
+        if (obj.version === 3 && Array.isArray(obj.profiles) && obj.profiles.length > 0) {
+          app = obj;
+          saveApp(); renderAll();
+          showToast("Tam yedek yüklendi.");
+          return;
+        }
+        if (Array.isArray(obj.courses)) {
+          const p = curProfile();
+          const newCourses = obj.courses.map(c => createCourseObj(c));
+          p.courses.push(...newCourses);
+          if (Array.isArray(obj.topics)) {
+            p.topics.push(...obj.topics.map(t => ({
+              id: t.id || uid("t"), courseId: t.courseId, title: t.title || "Konu", exam: t.exam || "Vize", done: false
+            })));
+          }
+          saveApp(); renderAll();
+          showToast(`${newCourses.length} ders mevcut profiline eklendi.`);
+          return;
+        }
+        throw new Error("Biçim tanınmadı");
+      }
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(app, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `gano-can-asistani-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("JSON yedek indirildi.");
+      });
+      document.getElementById("btnImportFile").addEventListener("click", () => document.getElementById("fileImportInput").click());
+      document.getElementById("fileImportInput").addEventListener("change", e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { importParsedObject(JSON.parse(String(r.result))); }
+          catch { showToast("Geçersiz JSON dosyası."); }
+        };
+        r.readAsText(f); e.target.value = "";
+      });
+      document.getElementById("btnOpenPasteModal").addEventListener("click", () => openModal("pasteModal"));
+      document.getElementById("btnConfirmPasteImport").addEventListener("click", () => {
+        try {
+          importParsedObject(JSON.parse(document.getElementById("txtImportJson").value));
+          document.getElementById("txtImportJson").value = "";
+          closeModal("pasteModal");
+        } catch {
+          showToast("Geçersiz JSON metni.");
+        }
+      });
+
+      document.getElementById("btnCopyShareTemplate").addEventListener("click", () => {
+        const p = curProfile();
+        const template = {
+          type: "gano-can-template",
+          courses: p.courses.map(c => ({
+            id: c.id, code: c.code, name: c.name, category: c.category, tk: c.tk, akts: c.akts, grade: "CC"
+          })),
+          topics: p.topics.map(t => ({ courseId: t.courseId, title: t.title, exam: t.exam, done: false }))
+        };
+        const text = JSON.stringify(template, null, 2);
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("GANO'suz ders şablonu panoya kopyalandı!");
+        } catch {
+          showToast("Kopyalama başarısız oldu.");
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById("btnResetProfile").addEventListener("click", () => {
+        const p = curProfile();
+        askConfirm(`"${p.name}" profilindeki tüm ders, konu ve GANO bilgileri temizlenecek.`, () => {
+          const idx = app.profiles.findIndex(x => x.id === p.id);
+          const fresh = makeEmptyProfile(p.name);
+          app.profiles[idx] = fresh;
+          app.activeProfileId = fresh.id;
+          undoSnapshot = null;
+          saveApp(); renderAll();
+          showToast("Profil sıfırlandı.");
+        });
+      });
+
+      // Modal close & Escape
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+      document.getElementById("btnConfirmYes").addEventListener("click", () => {
+        closeModal("confirmModal");
+        if (typeof confirmCallback === "function") {
+          const fn = confirmCallback;
+          confirmCallback = null;
+          fn();
+        }
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", e => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(bd => bd.classList.remove("open"));
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
